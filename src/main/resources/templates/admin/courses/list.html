@@ -1,24 +1,64 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="utf-8"><title>Cursos</title></head>
-<body>
-  <h1>Cursos</h1>
-  <p><a th:href="@{/admin}">Voltar</a> | <a th:href="@{/admin/courses/new}">Novo curso</a></p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div>Gestão de Cursos</div>
+        <small class="footer-link">Admin Rotary</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="btn btn-ghost" th:href="@{/admin}">Painel</a>
+      <a class="btn btn-primary" th:href="@{/admin/courses/new}">Novo curso</a>
+    </nav>
+  </header>
 
-  <table border="1" cellpadding="6">
-    <tr>
-      <th>Título</th><th>Slug</th><th>Publicado</th><th>Ações</th>
-    </tr>
-    <tr th:each="c : ${courses}">
-      <td th:text="${c.title}"></td>
-      <td th:text="${c.publicSlug}"></td>
-      <td th:text="${c.published}"></td>
-      <td>
-        <a th:href="@{|/admin/courses/${c.id}/edit|}">Editar</a>
-        |
-        <a th:href="@{|/c/${c.publicSlug}|}" target="_blank">Ver público</a>
-      </td>
-    </tr>
-  </table>
+  <main class="page">
+    <section class="hero">
+      <h1>Cursos ativos</h1>
+      <p>Gerencie as turmas e publique novas experiências com poucos cliques.</p>
+    </section>
+
+    <section class="card">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Slug</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="c : ${courses}">
+            <td>
+              <strong th:text="${c.title}">Título</strong>
+              <div class="helper" th:text="${c.location}">Local</div>
+            </td>
+            <td th:text="${c.publicSlug}">slug</td>
+            <td>
+              <span class="badge" th:classappend="${c.published} ? ' badge--success' : ' badge--muted'" th:text="${c.published} ? 'Publicado' : 'Rascunho'">Publicado</span>
+            </td>
+            <td class="actions">
+              <a class="btn btn-ghost" th:href="@{|/admin/courses/${c.id}/edit|}">Editar</a>
+              <a class="btn btn-primary" th:href="@{|/c/${c.publicSlug}|}" target="_blank">Ver público</a>
+              <a class="btn" th:href="@{|/admin/courses/${c.id}/enrollments|}">Inscritos</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
 </body>
 </html>

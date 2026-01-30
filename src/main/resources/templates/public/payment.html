@@ -1,41 +1,72 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-
 <head>
-	<meta charset="utf-8">
-	<title>Pagamento</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <title>Pagamento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-
 <body>
-	<h1 th:text="${course.title}">Curso</h1>
-	<h2>Pagamento</h2>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div>Pagamento</div>
+        <small class="footer-link" th:text="${course.title}">Curso</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="btn btn-ghost" th:href="@{|/c/${course.publicSlug}|}">Voltar</a>
+    </nav>
+  </header>
 
-	<p><strong>Inscrito:</strong> <span th:text="${enrollment.fullName}">Nome</span></p>
+  <main class="page">
+    <section class="hero">
+      <h1 th:text="${course.title}">Curso</h1>
+      <p>Finalize sua inscrição e confira as instruções de pagamento.</p>
+    </section>
 
-	<div th:if="${course.pixKey != null}">
-		<p><strong>Chave Pix:</strong> <span th:text="${course.pixKey}">chave</span></p>
-	</div>
+    <section class="grid grid-2">
+      <div class="card">
+        <h2>Dados do inscrito</h2>
+        <p><strong>Inscrito:</strong> <span th:text="${enrollment.fullName}">Nome</span></p>
+        <p class="helper">Seu pagamento será validado pela equipe organizadora.</p>
+      </div>
 
-	<div th:if="${course.pixPayload != null}">
-		<p><strong>Copia e cola:</strong></p>
-		<textarea rows="4" cols="60" readonly th:text="${course.pixPayload}"></textarea>
-	</div>
+      <div class="card">
+        <h2>Pix</h2>
+        <div class="stack">
+          <div th:if="${course.pixKey != null}">
+            <p class="label">Chave Pix</p>
+            <div class="callout">
+              <strong th:text="${course.pixKey}">chave</strong>
+            </div>
+          </div>
 
-	<div th:if="${course.whatsappEnabled}">
-		<p>
-			<a th:href="@{|https://wa.me/${course.whatsappNumber}|}" target="_blank">
-				Falar com a secretaria no WhatsApp
-			</a>
-		</p>
-	</div>
+          <div th:if="${course.pixPayload != null}">
+            <p class="label">Copia e cola</p>
+            <textarea class="textarea" rows="4" readonly th:text="${course.pixPayload}"></textarea>
+          </div>
 
-	<hr>
-	<p>
-		<a th:href="@{|/c/${course.publicSlug}/confirmacao/${enrollment.id}|}">
-			Imprimir confirmação
-		</a>
-	</p>
+          <div th:if="${course.whatsappEnabled}">
+            <a class="btn btn-ghost" th:href="@{|https://wa.me/${course.whatsappNumber}|}" target="_blank">
+              Falar com a secretaria no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <div class="actions">
+        <a class="btn btn-primary" th:href="@{|/c/${course.publicSlug}/confirmacao/${enrollment.id}|}">
+          Imprimir confirmação
+        </a>
+      </div>
+    </section>
+  </main>
 </body>
-
 </html>

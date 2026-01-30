@@ -1,43 +1,100 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="utf-8"><title>Curso</title></head>
-<body>
-  <h1 th:text="${course.id == null ? 'Novo curso' : 'Editar curso'}"></h1>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div th:text="${course.id == null ? 'Novo curso' : 'Editar curso'}">Curso</div>
+        <small class="footer-link">Admin Rotary</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="btn btn-ghost" th:href="@{/admin/courses}">Cursos</a>
+    </nav>
+  </header>
 
-  <form th:action="${course.id == null} ? @{/admin/courses} : @{|/admin/courses/${course.id}|}" method="post">
-    <label>Título</label><br>
-    <input name="title" th:value="${course.title}" required><br><br>
+  <main class="page">
+    <section class="hero">
+      <h1 th:text="${course.id == null ? 'Novo curso' : 'Editar curso'}">Curso</h1>
+      <p>Defina as informações principais, links e status de publicação.</p>
+    </section>
 
-    <label>Slug público</label><br>
-    <input name="publicSlug" th:value="${course.publicSlug}" required><br><br>
+    <section class="card">
+      <form class="stack" th:action="${course.id == null} ? @{/admin/courses} : @{|/admin/courses/${course.id}|}" method="post">
+        <div class="form-grid">
+          <label class="field">
+            <span class="label">Título</span>
+            <input class="input" name="title" th:value="${course.title}" required>
+          </label>
 
-    <label>Descrição</label><br>
-    <textarea name="description" rows="4" cols="60" th:text="${course.description}"></textarea><br><br>
+          <label class="field">
+            <span class="label">Slug público</span>
+            <input class="input" name="publicSlug" th:value="${course.publicSlug}" required>
+          </label>
 
-    <label>Local</label><br>
-    <input name="location" th:value="${course.location}"><br><br>
+          <label class="field">
+            <span class="label">Local</span>
+            <input class="input" name="location" th:value="${course.location}">
+          </label>
 
-    <label>Preço (centavos)</label><br>
-    <input name="priceCents" type="number" th:value="${course.priceCents}"><br><br>
+          <label class="field">
+            <span class="label">Preço (centavos)</span>
+            <input class="input" name="priceCents" type="number" th:value="${course.priceCents}">
+          </label>
+        </div>
 
-    <label>Chave Pix</label><br>
-    <input name="pixKey" th:value="${course.pixKey}"><br><br>
+        <label class="field">
+          <span class="label">Descrição</span>
+          <textarea class="textarea" name="description" th:text="${course.description}"></textarea>
+        </label>
 
-    <label>Pix Copia e Cola</label><br>
-    <textarea name="pixPayload" rows="3" cols="60" th:text="${course.pixPayload}"></textarea><br><br>
+        <div class="form-grid">
+          <label class="field">
+            <span class="label">Chave Pix</span>
+            <input class="input" name="pixKey" th:value="${course.pixKey}">
+          </label>
 
-    <label>WhatsApp habilitado</label>
-    <input type="checkbox" name="whatsappEnabled" th:checked="${course.whatsappEnabled}"><br><br>
+          <label class="field">
+            <span class="label">WhatsApp (55DDDNUMERO)</span>
+            <input class="input" name="whatsappNumber" th:value="${course.whatsappNumber}">
+          </label>
+        </div>
 
-    <label>WhatsApp (55DDDNUMERO)</label><br>
-    <input name="whatsappNumber" th:value="${course.whatsappNumber}"><br><br>
+        <label class="field">
+          <span class="label">Pix Copia e Cola</span>
+          <textarea class="textarea" name="pixPayload" th:text="${course.pixPayload}"></textarea>
+        </label>
 
-    <label>Publicado</label>
-    <input type="checkbox" name="published" th:checked="${course.published}"><br><br>
+        <div class="form-grid">
+          <label class="field">
+            <span class="label">WhatsApp habilitado</span>
+            <span class="helper">Ative para mostrar o link de contato.</span>
+            <input type="checkbox" name="whatsappEnabled" th:checked="${course.whatsappEnabled}">
+          </label>
 
-    <button type="submit">Salvar</button>
-  </form>
+          <label class="field">
+            <span class="label">Publicado</span>
+            <span class="helper">Disponível para o público.</span>
+            <input type="checkbox" name="published" th:checked="${course.published}">
+          </label>
+        </div>
 
-  <p><a th:href="@{/admin/courses}">Voltar</a></p>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Salvar</button>
+          <a class="btn btn-ghost" th:href="@{/admin/courses}">Voltar</a>
+        </div>
+      </form>
+    </section>
+  </main>
 </body>
 </html>

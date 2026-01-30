@@ -1,52 +1,96 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-
 <head>
-	<meta charset="utf-8">
-	<title th:text="${course.title}">Curso</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <title th:text="${course.title}">Curso</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-
 <body>
-	<h1 th:text="${course.title}">Título</h1>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div>Rotary - Distrito 4470</div>
+        <small class="footer-link">Inscrições abertas</small>
+      </div>
+    </div>
+  </header>
 
-	<p th:if="${course.description != null}" th:text="${course.description}">Descrição</p>
+  <main class="page">
+    <section class="hero">
+      <h1 th:text="${course.title}">Título</h1>
+      <p th:if="${course.description != null}" th:text="${course.description}">Descrição</p>
+      <div class="actions">
+        <span class="badge badge--success" th:if="${course.location != null}">
+          <span th:text="${course.location}">Local</span>
+        </span>
+        <span class="badge badge--warn" th:if="${course.startAt != null}">
+          <span th:text="${course.startAt}">Data</span>
+        </span>
+      </div>
+    </section>
 
-	<p>
-		<strong>Local:</strong>
-		<span th:text="${course.location}">Local</span>
-	</p>
+    <section class="grid grid-2">
+      <div class="card">
+        <h2>Inscrição</h2>
+        <p class="helper">Preencha seus dados para garantir a vaga.</p>
 
-	<p>
-		<strong>Início:</strong>
-		<span th:text="${course.startAt}">Data</span>
-	</p>
+        <form class="stack" th:action="@{|/c/${course.publicSlug}/inscrever|}" method="post">
+          <label class="field">
+            <span class="label">Nome completo</span>
+            <input class="input" name="fullName" required maxlength="140">
+          </label>
 
-	<hr>
+          <label class="field">
+            <span class="label">Email</span>
+            <input class="input" name="email" type="email" required maxlength="140">
+          </label>
 
-	<h2>Inscrição</h2>
+          <label class="field">
+            <span class="label">Telefone</span>
+            <input class="input" name="phone" required maxlength="30">
+          </label>
 
-	<form th:action="@{|/c/${course.publicSlug}/inscrever|}" method="post">
-		<label>Nome completo</label><br>
-		<input name="fullName" required maxlength="140"><br><br>
+          <div class="form-grid">
+            <label class="field">
+              <span class="label">Distrito</span>
+              <input class="input" name="district" required maxlength="30">
+            </label>
 
-		<label>Email</label><br>
-		<input name="email" type="email" required maxlength="140"><br><br>
+            <label class="field">
+              <span class="label">Clube (opcional)</span>
+              <input class="input" name="clubId" placeholder="UUID do clube (por enquanto)">
+            </label>
+          </div>
 
-		<label>Telefone</label><br>
-		<input name="phone" required maxlength="30"><br><br>
+          <label class="field">
+            <span class="label">Cargo atual (UUID)</span>
+            <input class="input" name="roleOptionId" required placeholder="UUID do cargo">
+          </label>
 
-		<label>Distrito</label><br>
-		<input name="district" required maxlength="30"><br><br>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Confirmar inscrição</button>
+          </div>
+        </form>
+      </div>
 
-		<label>Clube (opcional)</label><br>
-		<input name="clubId" placeholder="UUID do clube (por enquanto)"><br><br>
-
-		<label>Cargo atual (UUID)</label><br>
-		<input name="roleOptionId" required placeholder="UUID do cargo"><br><br>
-
-		<button type="submit">Confirmar inscrição</button>
-	</form>
+      <div class="card">
+        <h2>Sobre o encontro</h2>
+        <div class="stack">
+          <div class="callout">
+            <strong>Informações principais</strong>
+            <p class="helper">Após a inscrição, você verá as instruções de pagamento e confirmação.</p>
+          </div>
+          <div>
+            <p class="helper">Precisa de ajuda? Entre em contato com a secretaria do evento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
-
 </html>

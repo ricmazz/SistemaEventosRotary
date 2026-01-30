@@ -1,11 +1,54 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="utf-8"><title>Admin</title></head>
-<body>
-  <h1>Painel Admin</h1>
-  <ul>
-    <li><a th:href="@{/admin/courses}">Cursos</a></li>
-    <li><a th:href="@{/admin/logout}">Sair</a></li>
-  </ul>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div>Painel Rotary</div>
+        <small class="footer-link">Gestão de cursos e inscrições</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="btn btn-ghost" th:href="@{/admin/courses}">Cursos</a>
+      <a class="btn btn-dark" th:href="@{/admin/logout}">Sair</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1>Administração com visão clara.</h1>
+      <p>Organize seus cursos, acompanhe inscrições e mantenha tudo pronto para o próximo encontro.</p>
+    </section>
+
+    <section class="grid grid-3">
+      <div class="card kpi">
+        <h3>Acesso rápido</h3>
+        <span>Cursos</span>
+        <div class="actions" style="margin-top:12px;">
+          <a class="btn btn-primary" th:href="@{/admin/courses}">Gerenciar</a>
+        </div>
+      </div>
+      <div class="card kpi">
+        <h3>Organização</h3>
+        <span>Inscrições</span>
+        <p class="helper">Veja inscritos por curso e acompanhe presença.</p>
+      </div>
+      <div class="card kpi">
+        <h3>Compartilhamento</h3>
+        <span>Links públicos</span>
+        <p class="helper">Abra cursos para o público com um clique.</p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

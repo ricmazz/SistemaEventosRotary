@@ -2,38 +2,69 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inscritos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-<body>
-  <h1 th:text="'Inscritos - ' + ${course.title}">Inscritos</h1>
+<body class="admin">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div>Inscrições</div>
+        <small class="footer-link" th:text="${course.title}">Curso</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="btn btn-ghost" th:href="@{/admin/courses}">Cursos</a>
+      <a class="btn btn-primary" th:href="@{/admin}">Painel</a>
+    </nav>
+  </header>
 
-  <p>
-    <a th:href="@{/admin/courses}">Voltar para cursos</a> |
-    <a th:href="@{/admin}">Home</a>
-  </p>
+  <main class="page">
+    <section class="hero">
+      <h1 th:text="'Inscritos - ' + ${course.title}">Inscritos</h1>
+      <p>Confira quem já confirmou presença e acompanhe os pagamentos.</p>
+    </section>
 
-  <table border="1" cellpadding="6">
-    <tr>
-      <th>Nome</th>
-      <th>Email</th>
-      <th>Telefone</th>
-      <th>Distrito</th>
-      <th>Pagamento</th>
-      <th>Presença</th>
-    </tr>
+    <section class="card">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Telefone</th>
+            <th>Distrito</th>
+            <th>Pagamento</th>
+            <th>Presença</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="e : ${enrollments}">
+            <td th:text="${e.fullName}">Nome</td>
+            <td th:text="${e.email}">Email</td>
+            <td th:text="${e.phone}">Telefone</td>
+            <td th:text="${e.district}">Distrito</td>
+            <td>
+              <span th:switch="${e.paymentStatus}">
+                <span class="badge badge--warn" th:case="${T(br.com.rotary.sistemaeventos.core.domain.PaymentStatus).PENDING}">PENDENTE</span>
+                <span class="badge badge--success" th:case="${T(br.com.rotary.sistemaeventos.core.domain.PaymentStatus).CONFIRMED}">PAGO</span>
+                <span class="badge badge--danger" th:case="${T(br.com.rotary.sistemaeventos.core.domain.PaymentStatus).REJECTED}">REJEITADO</span>
+                <span class="badge badge--muted" th:case="*">-</span>
+              </span>
+            </td>
+            <td>
+              <span class="badge" th:classappend="${e.attendance} ? ' badge--success' : ' badge--muted'" th:text="${e.attendance} ? 'Presente' : 'Ausente'">false</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
-    <tr th:each="e : ${enrollments}">
-      <td th:text="${e.fullName}">Nome</td>
-      <td th:text="${e.email}">Email</td>
-      <td th:text="${e.phone}">Telefone</td>
-      <td th:text="${e.district}">Distrito</td>
-      <td th:text="${e.paymentStatus}">PENDING</td>
-      <td th:text="${e.attendance}">false</td>
-    </tr>
-  </table>
-
-  <p th:if="${#lists.isEmpty(enrollments)}">
-    Nenhum inscrito ainda.
-  </p>
+      <p class="helper" th:if="${#lists.isEmpty(enrollments)}">Nenhum inscrito ainda.</p>
+    </section>
+  </main>
 </body>
 </html>

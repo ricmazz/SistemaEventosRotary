@@ -2,30 +2,54 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin - Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-<body>
-  <h1>Admin</h1>
+<body class="admin">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div>Admin Rotary</div>
+        <small class="footer-link">Acesso restrito</small>
+      </div>
+    </div>
+  </header>
 
-  <form th:action="@{/admin/login}" method="post">
-    <div>
-      <label>Usuário</label><br>
-      <input name="username" required>
-    </div>
-    <br>
-    <div>
-      <label>Senha</label><br>
-      <input type="password" name="password" required>
-    </div>
-    <br>
-    <button type="submit">Entrar</button>
+  <main class="page">
+    <section class="hero">
+      <h1>Bem-vindo de volta.</h1>
+      <p>Entre para gerenciar cursos, inscrições e pagamentos.</p>
+    </section>
 
-    <div th:if="${param.error}">
-      <p style="color:red">Login inválido</p>
-    </div>
-    <div th:if="${param.logout}">
-      <p>Você saiu.</p>
-    </div>
-  </form>
+    <section class="card" style="max-width:520px;">
+      <form class="stack" th:action="@{/admin/login}" method="post">
+        <label class="field">
+          <span class="label">Usuário</span>
+          <input class="input" name="username" required>
+        </label>
+
+        <label class="field">
+          <span class="label">Senha</span>
+          <input class="input" type="password" name="password" required>
+        </label>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Entrar</button>
+        </div>
+
+        <div class="stack" th:if="${param.error}">
+          <div class="callout">Login inválido. Verifique usuário e senha.</div>
+        </div>
+        <div class="stack" th:if="${param.logout}">
+          <div class="callout">Você saiu com sucesso.</div>
+        </div>
+      </form>
+    </section>
+  </main>
 </body>
 </html>

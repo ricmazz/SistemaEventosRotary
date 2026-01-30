@@ -1,34 +1,65 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-
 <head>
-	<meta charset="utf-8">
-	<title>Confirmação de Inscrição</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<style>
-		@media print {
-			button {
-				display: none;
-			}
-		}
-	</style>
+  <meta charset="utf-8">
+  <title>Confirmação de Inscrição</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-
 <body>
-	<button onclick="window.print()">Imprimir</button>
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div>Confirmação</div>
+        <small class="footer-link">Documento de inscrição</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="btn btn-primary" onclick="window.print()">Imprimir</button>
+    </nav>
+  </header>
 
-	<h1>Confirmação de Inscrição</h1>
+  <main class="page">
+    <section class="hero">
+      <h1>Confirmação de Inscrição</h1>
+      <p>Apresente este documento no dia do evento.</p>
+    </section>
 
-	<p><strong>Curso:</strong> <span th:text="${course.title}">Curso</span></p>
-	<p><strong>Nome:</strong> <span th:text="${enrollment.fullName}">Nome</span></p>
-	<p><strong>Email:</strong> <span th:text="${enrollment.email}">Email</span></p>
-	<p><strong>Telefone:</strong> <span th:text="${enrollment.phone}">Telefone</span></p>
-	<p><strong>Distrito:</strong> <span th:text="${enrollment.district}">Distrito</span></p>
+    <section class="card">
+      <div class="grid grid-2">
+        <div>
+          <p class="label">Curso</p>
+          <p th:text="${course.title}">Curso</p>
+        </div>
+        <div>
+          <p class="label">Nome</p>
+          <p th:text="${enrollment.fullName}">Nome</p>
+        </div>
+        <div>
+          <p class="label">Email</p>
+          <p th:text="${enrollment.email}">Email</p>
+        </div>
+        <div>
+          <p class="label">Telefone</p>
+          <p th:text="${enrollment.phone}">Telefone</p>
+        </div>
+        <div>
+          <p class="label">Distrito</p>
+          <p th:text="${enrollment.district}">Distrito</p>
+        </div>
+        <div>
+          <p class="label">Status Pagamento</p>
+          <span class="badge" th:text="${enrollment.paymentStatus}">PENDING</span>
+        </div>
+      </div>
 
-	<p><strong>Status Pagamento:</strong> <span th:text="${enrollment.paymentStatus}">PENDING</span></p>
-
-	<hr>
-	<small>ID da Inscrição: <span th:text="${enrollment.id}">uuid</span></small>
+      <hr style="margin:24px 0; border: none; border-top: 1px solid rgba(17, 24, 39, 0.12);">
+      <small class="helper">ID da Inscrição: <span th:text="${enrollment.id}">uuid</span></small>
+    </section>
+  </main>
 </body>
-
 </html>
