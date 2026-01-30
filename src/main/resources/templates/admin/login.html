@@ -1,0 +1,31 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Admin - Login</title>
+</head>
+<body>
+  <h1>Admin</h1>
+
+  <form th:action="@{/admin/login}" method="post">
+    <div>
+      <label>Usuário</label><br>
+      <input name="username" required>
+    </div>
+    <br>
+    <div>
+      <label>Senha</label><br>
+      <input type="password" name="password" required>
+    </div>
+    <br>
+    <button type="submit">Entrar</button>
+
+    <div th:if="${param.error}">
+      <p style="color:red">Login inválido</p>
+    </div>
+    <div th:if="${param.logout}">
+      <p>Você saiu.</p>
+    </div>
+  </form>
+</body>
+</html>

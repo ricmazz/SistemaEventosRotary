@@ -1,0 +1,34 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<title>Confirmação de Inscrição</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+		@media print {
+			button {
+				display: none;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<button onclick="window.print()">Imprimir</button>
+
+	<h1>Confirmação de Inscrição</h1>
+
+	<p><strong>Curso:</strong> <span th:text="${course.title}">Curso</span></p>
+	<p><strong>Nome:</strong> <span th:text="${enrollment.fullName}">Nome</span></p>
+	<p><strong>Email:</strong> <span th:text="${enrollment.email}">Email</span></p>
+	<p><strong>Telefone:</strong> <span th:text="${enrollment.phone}">Telefone</span></p>
+	<p><strong>Distrito:</strong> <span th:text="${enrollment.district}">Distrito</span></p>
+
+	<p><strong>Status Pagamento:</strong> <span th:text="${enrollment.paymentStatus}">PENDING</span></p>
+
+	<hr>
+	<small>ID da Inscrição: <span th:text="${enrollment.id}">uuid</span></small>
+</body>
+
+</html>

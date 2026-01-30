@@ -1,0 +1,43 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><title>Curso</title></head>
+<body>
+  <h1 th:text="${course.id == null ? 'Novo curso' : 'Editar curso'}"></h1>
+
+  <form th:action="${course.id == null} ? @{/admin/courses} : @{|/admin/courses/${course.id}|}" method="post">
+    <label>Título</label><br>
+    <input name="title" th:value="${course.title}" required><br><br>
+
+    <label>Slug público</label><br>
+    <input name="publicSlug" th:value="${course.publicSlug}" required><br><br>
+
+    <label>Descrição</label><br>
+    <textarea name="description" rows="4" cols="60" th:text="${course.description}"></textarea><br><br>
+
+    <label>Local</label><br>
+    <input name="location" th:value="${course.location}"><br><br>
+
+    <label>Preço (centavos)</label><br>
+    <input name="priceCents" type="number" th:value="${course.priceCents}"><br><br>
+
+    <label>Chave Pix</label><br>
+    <input name="pixKey" th:value="${course.pixKey}"><br><br>
+
+    <label>Pix Copia e Cola</label><br>
+    <textarea name="pixPayload" rows="3" cols="60" th:text="${course.pixPayload}"></textarea><br><br>
+
+    <label>WhatsApp habilitado</label>
+    <input type="checkbox" name="whatsappEnabled" th:checked="${course.whatsappEnabled}"><br><br>
+
+    <label>WhatsApp (55DDDNUMERO)</label><br>
+    <input name="whatsappNumber" th:value="${course.whatsappNumber}"><br><br>
+
+    <label>Publicado</label>
+    <input type="checkbox" name="published" th:checked="${course.published}"><br><br>
+
+    <button type="submit">Salvar</button>
+  </form>
+
+  <p><a th:href="@{/admin/courses}">Voltar</a></p>
+</body>
+</html>

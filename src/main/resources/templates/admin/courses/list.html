@@ -1,0 +1,24 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><title>Cursos</title></head>
+<body>
+  <h1>Cursos</h1>
+  <p><a th:href="@{/admin}">Voltar</a> | <a th:href="@{/admin/courses/new}">Novo curso</a></p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>Título</th><th>Slug</th><th>Publicado</th><th>Ações</th>
+    </tr>
+    <tr th:each="c : ${courses}">
+      <td th:text="${c.title}"></td>
+      <td th:text="${c.publicSlug}"></td>
+      <td th:text="${c.published}"></td>
+      <td>
+        <a th:href="@{|/admin/courses/${c.id}/edit|}">Editar</a>
+        |
+        <a th:href="@{|/c/${c.publicSlug}|}" target="_blank">Ver público</a>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

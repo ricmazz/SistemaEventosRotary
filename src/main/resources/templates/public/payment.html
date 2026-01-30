@@ -1,0 +1,41 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<title>Pagamento</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+	<h1 th:text="${course.title}">Curso</h1>
+	<h2>Pagamento</h2>
+
+	<p><strong>Inscrito:</strong> <span th:text="${enrollment.fullName}">Nome</span></p>
+
+	<div th:if="${course.pixKey != null}">
+		<p><strong>Chave Pix:</strong> <span th:text="${course.pixKey}">chave</span></p>
+	</div>
+
+	<div th:if="${course.pixPayload != null}">
+		<p><strong>Copia e cola:</strong></p>
+		<textarea rows="4" cols="60" readonly th:text="${course.pixPayload}"></textarea>
+	</div>
+
+	<div th:if="${course.whatsappEnabled}">
+		<p>
+			<a th:href="@{|https://wa.me/${course.whatsappNumber}|}" target="_blank">
+				Falar com a secretaria no WhatsApp
+			</a>
+		</p>
+	</div>
+
+	<hr>
+	<p>
+		<a th:href="@{|/c/${course.publicSlug}/confirmacao/${enrollment.id}|}">
+			Imprimir confirmação
+		</a>
+	</p>
+</body>
+
+</html>

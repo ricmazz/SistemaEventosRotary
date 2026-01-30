@@ -1,0 +1,39 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Inscritos</title>
+</head>
+<body>
+  <h1 th:text="'Inscritos - ' + ${course.title}">Inscritos</h1>
+
+  <p>
+    <a th:href="@{/admin/courses}">Voltar para cursos</a> |
+    <a th:href="@{/admin}">Home</a>
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>Nome</th>
+      <th>Email</th>
+      <th>Telefone</th>
+      <th>Distrito</th>
+      <th>Pagamento</th>
+      <th>Presença</th>
+    </tr>
+
+    <tr th:each="e : ${enrollments}">
+      <td th:text="${e.fullName}">Nome</td>
+      <td th:text="${e.email}">Email</td>
+      <td th:text="${e.phone}">Telefone</td>
+      <td th:text="${e.district}">Distrito</td>
+      <td th:text="${e.paymentStatus}">PENDING</td>
+      <td th:text="${e.attendance}">false</td>
+    </tr>
+  </table>
+
+  <p th:if="${#lists.isEmpty(enrollments)}">
+    Nenhum inscrito ainda.
+  </p>
+</body>
+</html>
